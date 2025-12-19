@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="max-w-4xl container mx-auto bg-zinc-950">
+    <main
+      id="main-section"
+      class="flex flex-col h-screen justify-center space-y-4">
+      <section id="stats">
+        <div class="flex space-x-4 text-center">
+          <div
+            class="w-full h-24 bg-zinc-900 flex justify-between items-center text-white border rounded-lg px-4">
+            <div class="flex flex-col text-start">
+              <h1 class="text-sm font-semibold">Total Income</h1>
+              <h1 id="total-income" class="text-2xl font-bold">$ 0.00</h1>
+            </div>
+            <i
+              class="fa-solid fa-arrow-trend-up bg-rose-600 rounded-xl shadow-lg px-4 py-4"></i>
+          </div>
+          <div
+            class="w-full h-24 bg-zinc-900 flex justify-between items-center border text-white rounded-lg px-4">
+            <div class="flex flex-col text-start">
+              <h1 class="text-sm font-semibold">Total Expense</h1>
+              <h1 id="total-expense" class="text-2xl font-bold">$ 0.00</h1>
+            </div>
+            <i
+              class="fa-solid fa-arrow-trend-down bg-rose-600 rounded-xl shadow-lg px-4 py-4"></i>
+          </div>
+          <div
+            class="w-full h-24 bg-zinc-900 flex justify-between items-center border text-white rounded-lg px-4">
+            <div class="flex flex-col text-start">
+              <h1 class="text-sm font-semibold">Total Balance</h1>
+              <h1 id="balance" class="text-2xl font-bold">$ 0.00</h1>
+            </div>
+            <i
+              class="fa-solid fa-dollar-sign bg-rose-600 rounded-xl shadow-lg px-4 py-4"></i>
+          </div>
+        </div>
+      </section>
+      <section id="data-history" class="w-full">
+        <div class="flex space-x-4">
+          <div
+            class="w-full bg-zinc-900 text-white border border rounded-lg shadow-xl px-4">
+            <h1 class="text-xl font-bold py-2 my-4 border-b">
+              <i
+                class="fa-solid fa-plus mr-2 bg-rose-600 px-2 py-2 rounded-lg text-sm"></i>
+              Add New Entry
+            </h1>
+
+            <div class="flex flex-col space-y-2">
+              <h1 class="text-sm font-bold text-white">Entry type</h1>
+              <div id="type" class="flex justify-between space-x-2">
+                <button
+                  id="btn-expense"
+                  value="expense"
+                  class="tab-btn w-full rounded-lg px-4 py-2 transition-all bg-rose-600 text-white font-bold"
+                  onclick="switchTab('expense')">
+                  Expense
+                </button>
+                <button
+                  id="btn-income"
+                  value="income"
+                  class="tab-btn w-full rounded-lg px-4 py-2 transition-all bg-zinc-800 text-white hover:bg font-bold"
+                  onclick="switchTab('income')">
+                  Income
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-col space-y-1 py-2 mt-4">
+              <label class="text-sm font-semibold text-white"
+                >Description</label
+              >
+              <input
+                id="desc-input"
+                class="text-sm px-4 py-2 outline-none rounded-lg border border bg-zinc-800 text-white focus:border-rose-600 transition-colors"
+                type="text"
+                placeholder="What's it for?" />
+            </div>
+
+            <div class="flex flex-col space-y-1 py-2">
+              <label class="text-sm font-semibold text-white">Amount</label>
+              <input
+                id="amount"
+                class="text-sm px-4 py-2 outline-none rounded-lg border border bg-zinc-800 text-white focus:border-rose-600 transition-colors"
+                type="number"
+                min="0"
+                placeholder="$ 0.00" />
+            </div>
+
+            <div class="flex flex-col space-y-1 py-2">
+              <label class="text-sm font-semibold text-white">Date</label>
+              <input
+                id="date"
+                class="text-sm px-4 py-2 outline-none rounded-lg border border bg-zinc-800 text-white focus:border-rose-600 transition-colors"
+                type="date" />
+            </div>
+
+            <button
+              id="btn-submit"
+              class="bg-rose-600 w-full rounded-lg hover:bg-rose-500 px-4 py-2 my-4 font-bold transition-colors">
+              Add New <span id="entry-type-text">Expense</span>
+              <i class="fa-solid fa-plus ml-2"></i>
+            </button>
+          </div>
+          <div
+            class="w-full bg-zinc-900 text-white border rounded-lg shadow-xl px-4 pb-4">
+            <h1 class="text-xl font-bold py-2 my-4 border-b sticky top-0 z-10">
+              <i
+                class="fa-solid fa-clock-rotate-left mr-2 bg-rose-600 px-2 py-2 rounded-lg"></i>
+              History
+            </h1>
+            <div
+              class="flex flex-col max-h-92 overflow-y-auto pr-2 custom-scrollbar">
+              <div
+                id="card-container"
+                class="flex flex-col space-y-2 my-2"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="main.js" defer></script>
+  </body>
+</html>
